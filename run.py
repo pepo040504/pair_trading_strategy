@@ -22,19 +22,19 @@ def main():
 
     # --- 1. Load and Prepare Data ---
     # Load the last 2 years (approx. 500 trading days) of data for the backtest.
-    price_data = prepare_data('data/all_stocks_5yr.csv', tail_days=500)
+    price_data = prepare_data('data/all_stocks_5yr.csv', tail_days=400)
 
     # --- 2. Set All Parameters for the Backtest ---
     backtest_results = run_backtest(
         price_data=price_data,
         rolling_window=120,          # Rolling window for calculations (e.g., ~6 months)
-        pair_refresh_period=60,      # How often to find new pairs (e.g., ~3 months)
-        num_top_pairs=10,            # Number of top pairs to trade
-        max_holding_period=60,       # Max holding period for a trade
-        correlation_threshold=0.95,  # Min correlation to consider a pair
-        p_value_threshold=0.05,      # Cointegration p-value (lower is stricter)
-        entry_threshold=1.5,         # Base Z-score to enter a trade (dynamically adjusted)
-        exit_threshold=0.2,          # Base Z-score to exit a trade (dynamically adjusted)
+        pair_refresh_period=30,      # How often to find new pairs (e.g., ~3 months)
+        num_top_pairs=5,            # Number of top pairs to trade
+        max_holding_period=45,       # Max holding period for a trade
+        correlation_threshold=0.99,  # Min correlation to consider a pair
+        p_value_threshold=0.01,      # Cointegration p-value (lower is stricter)
+        entry_threshold=1.2,         # Base Z-score to enter a trade (dynamically adjusted)
+        exit_threshold=0,          # Base Z-score to exit a trade (dynamically adjusted)
         use_dynamic_thresholds=True, # Set to False to use fixed entry/exit thresholds
     )
 
